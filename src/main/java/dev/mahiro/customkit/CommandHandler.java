@@ -8,9 +8,11 @@ import org.bukkit.entity.Player;
 
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class CommandHandler implements CommandExecutor {
-    private final HashMap<Player, Long> lastTime = new HashMap<>();
+    private final Map<Player, Long> lastTime = new ConcurrentHashMap<>();
 
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         block31:
