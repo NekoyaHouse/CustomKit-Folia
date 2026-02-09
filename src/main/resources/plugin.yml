@@ -1,0 +1,11 @@
+name: CustomKit-Folia
+version: '${version}'
+description: "High-performance Kit management with GUI, cooldowns & permissions — Paper 1.21.8 optimized"
+main: dev.mahiro.customkit.CustomKit
+api-version: '1.21'
+load: STARTUP
+authors: [ Fin_LemonKe ]
+commands:
+  kit:
+    description: command
+    aliases: ["pvpkit"]
