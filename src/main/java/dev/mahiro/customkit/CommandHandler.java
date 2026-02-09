@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class CommandHandler implements CommandExecutor {
-    private final Map<Player, Long> lastTime = new ConcurrentHashMap<>();
+    private final Map<Player, Long> lastTime = new HashMap<>();
 
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         block31:
