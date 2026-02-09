@@ -4,7 +4,6 @@ description: "High-performance Kit management with GUI, cooldowns & permissions 
 main: dev.mahiro.customkit.CustomKit
 api-version: '1.21'
 folia-supported: true
-load: STARTUP
 authors: [ Fin_LemonKe ]
 commands:
   kit:
