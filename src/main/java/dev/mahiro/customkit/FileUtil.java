@@ -3,10 +3,13 @@ package dev.mahiro.customkit;
 import org.bukkit.Material;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.EnumSet;
 import java.util.Objects;
+import java.util.Set;
 
 public class FileUtil {
     public static void createPlayerKitFile(Player player, String kitName) throws IOException {
@@ -114,10 +117,7 @@ public class FileUtil {
             try {
                 YamlConfiguration kitConfig = YamlConfiguration.loadConfiguration(Kit);
                 player.getInventory().clear();
-                kitConfig.getKeys(false).forEach(item -> {
-                    int i = Integer.parseInt(item);
-                    player.getInventory().setItem(i, kitConfig.getItemStack(item));
-                });
+                loadKitItems(player, kitConfig);
                 CustomKit.chosen.add(player);
                 player.sendMessage(MessageUtil.prefix() + MessageUtil.color(Objects.requireNonNull(CustomKit.INSTANCE.getConfig().getString("Choose")).replaceAll("%kit%", kitName)));
             } catch (NumberFormatException ignored) {
@@ -126,10 +126,7 @@ public class FileUtil {
             try {
                 YamlConfiguration kitConfig = YamlConfiguration.loadConfiguration(publicKit);
                 player.getInventory().clear();
-                kitConfig.getKeys(false).forEach(item -> {
-                    int i = Integer.parseInt(item);
-                    player.getInventory().setItem(i, kitConfig.getItemStack(item));
-                });
+                loadKitItems(player, kitConfig);
                 CustomKit.chosen.add(player);
                 player.sendMessage(MessageUtil.prefix() + MessageUtil.color(Objects.requireNonNull(CustomKit.INSTANCE.getConfig().getString("Choose")).replaceAll("%kit%", kitName)));
             } catch (NumberFormatException ignored) {
@@ -137,5 +134,24 @@ public class FileUtil {
         } else {
             player.sendMessage(MessageUtil.prefix() + MessageUtil.color(Objects.requireNonNull(CustomKit.INSTANCE.getConfig().getString("hasNoKit")).replaceAll("%kit%", kitName)));
         }
+    }
+
+    private static void loadKitItems(Player player, YamlConfiguration kitConfig) {
+        Set<Material> blacklist = EnumSet.noneOf(Material.class);
+        for (String name : CustomKit.INSTANCE.getConfig().getStringList("blacklist")) {
+            Material material = Material.matchMaterial(name.trim());
+            if (material != null) {
+                blacklist.add(material);
+            } else {
+                CustomKit.INSTANCE.getLogger().warning("Unknown material in blacklist: " + name);
+            }
+        }
+        kitConfig.getKeys(false).forEach(key -> {
+            int slot = Integer.parseInt(key);
+            ItemStack item = kitConfig.getItemStack(key);
+            if (item != null && !blacklist.contains(item.getType())) {
+                player.getInventory().setItem(slot, item);
+            }
+        });
     }
 }

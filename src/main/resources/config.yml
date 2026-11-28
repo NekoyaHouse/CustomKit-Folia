@@ -8,3 +8,8 @@ RenameKit: '&6&lSuccessful rename kit form &b&o%oldName% &6&l to &b&o%newName%'
 hasNoKit: '&c&lCould not fine kit: %kit%'
 hasNoPrem: '&c&lYou has no permission to do!'
 twiceChoose: '&c&lOnly choose kit once a life!!!'
+
+blacklist:
+  - PISTON
+  - REDSTONE_TORCH
+  - REDSTONE_BLOCK

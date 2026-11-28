@@ -7,7 +7,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.ArrayList;
 import java.util.Objects;
 
-public final class CustomKit extends JavaPlugin {
+public class CustomKit extends JavaPlugin {
     public static CustomKit INSTANCE;
 
     public static ArrayList<Player> chosen = new ArrayList<>();
